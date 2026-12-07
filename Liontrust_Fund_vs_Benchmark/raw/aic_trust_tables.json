@@ -1,0 +1,473 @@
+{
+ "river-uk-micro-cap": {
+  "url": "https://www.theaic.co.uk/companydata/river-uk-micro-cap/performance",
+  "data_as_at": "04/12/2026",
+  "tables": [
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "River UK Micro Cap",
+     "Share price total return",
+     "19.3",
+     "71.0",
+     "-9.3",
+     "103.2"
+    ],
+    [
+     "UK Smaller Companies AIC sector",
+     "Share price total return",
+     "15.2",
+     "40.5",
+     "6.8",
+     "113.9"
+    ],
+    [
+     "River UK Micro Cap",
+     "NAV total return",
+     "11.5",
+     "62.1",
+     "-6.3",
+     "114.5"
+    ],
+    [
+     "UK Smaller Companies AIC sector",
+     "NAV total return",
+     "14.5",
+     "39.4",
+     "9.0",
+     "96.9"
+    ],
+    [
+     "Morningstar UK Small Cap *",
+     "Total return",
+     "12.2",
+     "43.0",
+     "19.4",
+     "72.5"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "River UK Micro Cap",
+     "Share price total return",
+     "11,930",
+     "17,100",
+     "9,070",
+     "20,320"
+    ],
+    [
+     "UK Smaller Companies AIC sector",
+     "Share price total return",
+     "11,520",
+     "14,050",
+     "10,680",
+     "21,390"
+    ],
+    [
+     "Morningstar UK Small Cap *",
+     "Total return",
+     "11,220",
+     "14,300",
+     "11,940",
+     "17,250"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "River UK Micro Cap",
+     "Share price total return",
+     "-45.4",
+     "-2.9",
+     "20.2",
+     "19.3",
+     "19.3"
+    ],
+    [
+     "River UK Micro Cap",
+     "NAV total return",
+     "-37.7",
+     "-7.1",
+     "19.3",
+     "21.9",
+     "11.5"
+    ],
+    [
+     "Morningstar UK Small Cap *",
+     "Total return",
+     "-13.8",
+     "-3.0",
+     "16.1",
+     "10.7",
+     "12.2"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "River UK Micro Cap",
+     "Share price total return",
+     "5,460",
+     "9,710",
+     "12,020",
+     "11,930",
+     "11,930"
+    ],
+    [
+     "Morningstar UK Small Cap *",
+     "Total return",
+     "8,620",
+     "9,700",
+     "11,610",
+     "11,070",
+     "11,220"
+    ]
+   ]
+  ]
+ },
+ "edinburgh-investment-trust": {
+  "url": "https://www.theaic.co.uk/companydata/edinburgh-investment-trust/performance",
+  "data_as_at": "04/12/2026",
+  "tables": [
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "Share price total return",
+     "13.6",
+     "49.2",
+     "73.6",
+     "97.2"
+    ],
+    [
+     "UK Equity Income AIC sector",
+     "Share price total return",
+     "18.7",
+     "57.3",
+     "66.3",
+     "136.4"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "NAV total return",
+     "14.4",
+     "46.2",
+     "70.5",
+     "103.3"
+    ],
+    [
+     "UK Equity Income AIC sector",
+     "NAV total return",
+     "18.0",
+     "54.6",
+     "64.7",
+     "132.0"
+    ],
+    [
+     "Morningstar UK *",
+     "Total return",
+     "16.8",
+     "61.7",
+     "76.5",
+     "128.8"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "Share price total return",
+     "11,360",
+     "14,920",
+     "17,360",
+     "19,720"
+    ],
+    [
+     "UK Equity Income AIC sector",
+     "Share price total return",
+     "11,870",
+     "15,730",
+     "16,630",
+     "23,640"
+    ],
+    [
+     "Morningstar UK *",
+     "Total return",
+     "11,680",
+     "16,170",
+     "17,650",
+     "22,880"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "Share price total return",
+     "6.1",
+     "9.7",
+     "18.7",
+     "10.6",
+     "13.6"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "NAV total return",
+     "2.2",
+     "8.7",
+     "22.0",
+     "5.5",
+     "14.4"
+    ],
+    [
+     "Morningstar UK *",
+     "Total return",
+     "6.6",
+     "2.4",
+     "15.8",
+     "19.0",
+     "16.8"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "Edinburgh Investment Trust",
+     "Share price total return",
+     "10,610",
+     "10,970",
+     "11,870",
+     "11,060",
+     "11,360"
+    ],
+    [
+     "Morningstar UK *",
+     "Total return",
+     "10,660",
+     "10,240",
+     "11,580",
+     "11,900",
+     "11,680"
+    ]
+   ]
+  ]
+ },
+ "india-capital-growth-fund": {
+  "url": "https://www.theaic.co.uk/companydata/india-capital-growth-fund/performance",
+  "data_as_at": "04/12/2026",
+  "tables": [
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "India Capital Growth Fund",
+     "Share price total return",
+     "12.7",
+     "16.1",
+     "63.6",
+     "173.3"
+    ],
+    [
+     "India / Indian Subcontinent AIC sector",
+     "Share price total return",
+     "4.0",
+     "21.1",
+     "34.9",
+     "100.0"
+    ],
+    [
+     "India Capital Growth Fund",
+     "NAV total return",
+     "12.6",
+     "20.3",
+     "58.0",
+     "140.0"
+    ],
+    [
+     "India / Indian Subcontinent AIC sector",
+     "NAV total return",
+     "4.3",
+     "12.8",
+     "25.2",
+     "90.9"
+    ],
+    [
+     "Morningstar India *",
+     "Total return",
+     "1.0",
+     "15.0",
+     "35.9",
+     "173.2"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "1 year",
+     "3 years",
+     "5 years",
+     "10 years"
+    ],
+    [
+     "India Capital Growth Fund",
+     "Share price total return",
+     "11,270",
+     "11,610",
+     "16,360",
+     "27,330"
+    ],
+    [
+     "India / Indian Subcontinent AIC sector",
+     "Share price total return",
+     "10,400",
+     "12,110",
+     "13,490",
+     "20,000"
+    ],
+    [
+     "Morningstar India *",
+     "Total return",
+     "10,100",
+     "11,500",
+     "13,590",
+     "27,320"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "India Capital Growth Fund",
+     "Share price total return",
+     "4.6",
+     "34.7",
+     "12.8",
+     "-8.6",
+     "12.7"
+    ],
+    [
+     "India Capital Growth Fund",
+     "NAV total return",
+     "5.1",
+     "25.0",
+     "22.8",
+     "-13.0",
+     "12.6"
+    ],
+    [
+     "Morningstar India *",
+     "Total return",
+     "7.1",
+     "10.4",
+     "23.4",
+     "-7.3",
+     "1.0"
+    ]
+   ],
+   [
+    [
+     "",
+     "Return type",
+     "04/12/21 - 22",
+     "04/12/22 - 23",
+     "04/12/23 - 24",
+     "04/12/24 - 25",
+     "04/12/25 - 26"
+    ],
+    [
+     "India Capital Growth Fund",
+     "Share price total return",
+     "10,460",
+     "13,470",
+     "11,280",
+     "9,140",
+     "11,270"
+    ],
+    [
+     "Morningstar India *",
+     "Total return",
+     "10,710",
+     "11,040",
+     "12,340",
+     "9,270",
+     "10,100"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liontrust Funds vs Benchmarks</title>
+<meta name="claude:search" content="A dashboard comparing 68 Liontrust funds and investment trusts with their benchmarks over one, three and five years, grouped by investment franchise. A dot strip chart shows each fund's excess return; a ruled table lists fund, benchmark and difference with sector quartiles, sources and notes. Readers can switch periods, cumulative or annualised returns, benchmark or sector, and edit the analyst commentary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an investment committee pack, financial-desk graphics
+   IDEA a ruled fund-performance ledger from a planning office, verdict in the margin
+   PICTURE one dot per fund on an excess-return axis, a row per franchise, zero line as the spine
+   COLOUR stone ground, white panels, black ink; brick for lagging, blue for beating, grey near zero
+   TYPE Schibsted Grotesk 700 for titles and figures, Schibsted Grotesk 400 for text
+   LAYOUT title and KPIs across the top, strip chart full width, then the ledger; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141414,#efebe6);--ink2:light-dark(#57524c,#aaa39a);--rule:light-dark(#d3cec6,#3a3530);--rule2:light-dark(#141414,#efebe6);--neg:light-dark(#c8371e,#ec6a50);--pos:light-dark(#2370cd,#5aa2ee);--mid:light-dark(#a39d95,#6d675f);--hl:light-dark(#f4f1ec,#2a2622)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:2px}
+.band{padding:clamp(22px,3.2vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+.deck{max-width:70ch;color:var(--ink2);margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--rule2)}
+.kpi{padding:10px 12px 4px 0;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{display:block;font-size:13px;color:var(--ink2);line-height:1.35}
+.kpi .n{color:var(--neg)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--rule2);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:0 12px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule2)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.chip:focus-visible,.btn:focus-visible,.fund:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+.lbl{font-size:13px;color:var(--ink2);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--rule2);background:var(--ink);color:var(--bg)}
+input[type=search],select{font:inherit;font-size:16px;min-height:40px;border:1px solid var(--rule2);border-radius:4px;background:var(--panel);color:var(--ink);padding:0 10px}
+input[type=search]{width:min(260px,100%)}
+.btn{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--rule2);border-radius:4px;background:var(--panel);color:var(--ink);cursor:pointer}
+.fig{position:relative;min-height:340px}
+.fig svg{display:block;width:100%}
+.fig text{font-size:13px;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.fig .fl{fill:var(--ink);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:4px;max-width:280px;z-index:3}
+.tip b{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);padding:0 14px 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ed{border:1px dashed var(--rule);border-radius:4px;padding:10px 12px;background:var(--hl);white-space:pre-wrap;outline:none;font-size:15px;line-height:1.55}
+.ed:hover{border-color:var(--ink2)}
+.ed:focus{border-style:solid;border-color:var(--pos)}
+.edhint{font-size:13px;color:var(--ink2);margin:4px 0 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
+thead th{font-weight:500;color:var(--ink2);font-size:13px;vertical-align:bottom}
+thead tr:first-child th{border-bottom:0;color:var(--ink);font-weight:700;font-size:14px;text-align:center}
+thead tr:last-child th{border-bottom:2px solid var(--rule2)}
+th.l,td.l{text-align:left}
+td.num{font-variant-numeric:tabular-nums}
+.grp td{background:var(--bg);border-bottom:2px solid var(--rule2);text-align:left;padding-top:16px;white-space:normal}
+.grp b{font-size:16px}
+.grp span{color:var(--ink2);font-size:13px;margin-left:10px}
+.sticky{position:sticky;left:0;background:var(--panel);z-index:1;box-shadow:1px 0 0 var(--rule)}
+.fund{all:unset;cursor:pointer;display:block;max-width:300px;white-space:normal;line-height:1.3}
+.fund small{display:block;color:var(--ink2);font-size:13px}
+.tag{display:inline-block;font-size:12px;line-height:1.5;border:1px solid var(--ink2);color:var(--ink2);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.bm{max-width:190px;white-space:normal;text-align:left;color:var(--ink2);font-size:13px;line-height:1.3}
+.d{font-weight:700;border-radius:3px;padding:3px 6px;display:inline-block;min-width:54px}
+.q{display:inline-block;width:20px;text-align:center;border-radius:3px;font-size:13px}
+.q4{background:var(--neg);color:#fff;font-weight:700}
+.q1{outline:1px solid var(--pos);color:var(--pos);font-weight:700}
+.sep{border-left:1px solid var(--rule)}
+tr.det td{background:var(--hl);text-align:left;white-space:normal}
+.detg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 24px;padding:6px 0}
+.detg table{font-size:13px}
+.detg th,.detg td{padding:4px 6px}
+.detg ul{margin:0;padding-left:18px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.card{padding:16px}
+.card .st{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.card .desc{font-size:14px;margin:0 0 8px}
+.card .yn{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.meth{columns:2 340px;column-gap:40px;font-size:15px}
+.meth p,.meth ul{margin:0 0 12px;break-inside:avoid}
+.meth ul{padding-left:18px}
+.foot{font-size:13px;color:var(--ink2)}
+.loading{padding:30px;color:var(--ink2)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2n){border-right:0}table{font-size:13px}th,td{padding:6px 5px}.kpi b{font-size:26px}.fund{max-width:170px}.bm{max-width:120px}.hide-s{display:none}}
+@media(prefers-reduced-motion:no-preference){.fig circle.dot{transition:cx .4s ease}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Only __BEAT5__ of __N5__ Liontrust funds beat their benchmark over five years</h1>
+   <p class="deck">Cumulative total return to 4 December 2026 for 68 funds and investment trusts on your list, grouped by franchise. Each fund is set against the benchmark Liontrust states for it, or against its IA sector where that sector is the stated comparator. Gaps are in percentage points (pp).</p>
+  </div>
+  <div class="kpis" aria-label="Key figures">
+   <div class="kpi"><b>__BEAT1__ / __N1__</b><span>ahead over 1 year</span></div>
+   <div class="kpi"><b>__BEAT3__ / __N3__</b><span>ahead over 3 years</span></div>
+   <div class="kpi"><b class="n">__MED5__pp</b><span>median 5-year gap to benchmark</span></div>
+   <div class="kpi"><b class="n">__Q45__ / __QN5__</b><span>bottom quartile in their sector over 5 years</span></div>
+   <div class="kpi"><b class="n">__MED3__pp</b><span>median 3-year gap</span></div>
+   <div class="kpi"><b>0 / 18</b><span>Economic Advantage and Sustainable funds ahead over 5 years</span></div>
+  </div>
+ </div>
+</header>
+<main class="band" style="padding-top:0">
+ <div class="wrap" id="app"><div class="panel loading">Loading the comparison table…</div></div>
+</main>
+<section class="band" id="method" style="padding-top:0">
+ <div class="wrap">
+  <h2>Method, sources and caveats</h2>
+  <div class="meth">
+   <p><b>Fund and benchmark returns.</b> Funds: cumulative total return from the FE fundinfo table on each fund's page at <a href="https://www.liontrust.com/funds">liontrust.com</a>, read on 7 Dec 2026. FE dates the figures 4 Dec 2026. Returns are bid to bid (mid to mid for OEICs), net of charges, income reinvested, for the share class Liontrust treats as primary. Quartiles are FE's ranks within the IA sector (or the FE offshore sector for Irish GF funds). Each fund row in the table links to its source page.</p>
+   <p><b>Investment trusts.</b> Edinburgh Investment Trust, River UK Micro Cap and India Capital Growth use NAV total return from the <a href="https://www.theaic.co.uk/">AIC</a>, as at 4 Dec 2026. Liontrust's site redirects two of them to their own sites. Share-price total return is shown in each trust's detail row.</p>
+   <p><b>Choice of benchmark.</b> The stated benchmark from Liontrust's fund data where the FE table carries it; otherwise the index row the table shows. Where Liontrust names an IA sector as the comparator (most multi-asset, managed and several ex-River funds), the sector is the benchmark. "vs Sector" re-bases every gap on the peer sector average instead.</p>
+   <ul>
+    <li>Proxies are tagged in the table: UK Opportunities, the European fund (ex-RGI European), Compound Global Equity (IE), River UK Micro Cap and India Capital Growth. Each uses a same-date figure from another Liontrust or AIC table; the detail row says which.</li>
+    <li>For five funds the FE table shows an index different from the name in Liontrust's fund data (e.g. US Opportunities: S&amp;P 500 named, MSCI USA shown). The table's index is used and the difference noted.</li>
+    <li>On the ex-River global pages the MSCI ACWI row looks like the USD series. It is shown as published and flagged.</li>
+   </ul>
+   <p><b>Share classes and currency.</b> Irish GF funds report in their primary class currency (EUR, USD or GBP). Where your Bloomberg ticker is a different currency class (GF Special Situations, GF Global Short Dated, GF High Yield, GF Global Alpha Long Short, GF Global Recovery), absolute returns differ. The gap to the benchmark is still like for like, because fund and index are in the same currency table.</p>
+   <p><b>Gap and annualising.</b> Gap = fund return minus benchmark return, in pp. "Annualised" converts the 3- and 5-year cumulative figures to a compound annual rate, then takes the difference. Funds with less history show a dash.</p>
+   <p><b>Cross-checks.</b> Fidelity factsheets (also FE data) match to 0.1pp for Special Situations I Inc, China C Acc and Emerging Markets C Acc. S&amp;P Capital IQ adjusted closing prices for EDIN, IGC and RMMC (price return only; source link unavailable) agree with the AIC's share-price returns after allowing for dividends. Liontrust's FY2026 annual report in Capital IQ (<a href="__SPAR__">LIO AR 2026-03-31, fund quartile table</a>) gives the firm's own quartile disclosure. It also <a href="__SPNOTES__">notes</a> the MA Explorer objective change (5 Apr 2023), the Global Smaller Companies move to Economic Advantage (14 Jan 2025) and the renaming of GF Strategic Bond to GF Global Corporate Bond (14 Nov 2025).</p>
+   <p><b>Not covered.</b> Fund size, flows and fees were not pulled. Past performance is from third-party data and was not independently recalculated. A full provenance log (every call, raw tables, calculations) is saved beside this dashboard as Data_Provenance.md in the RF-Stuff repository.</p>
+  </div>
+  <p class="foot">Commentary boxes are editable; your edits are saved in this browser only. Use "Copy commentary" to take them elsewhere.</p>
+ </div>
+</section>
+<script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="meta">__META__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const M = JSON.parse(document.getElementById('meta').textContent);
+const {useState, useEffect, useRef, useMemo} = React;
+const html = htm.bind(React.createElement);
+const FR = M.fr.map(x => x.f);
+const FM = Object.fromEntries(M.fr.map(x => [x.f, x]));
+const YRS = {y1: 1, y3: 3, y5: 5};
+const PL = {y1: '1 year', y3: '3 years', y5: '5 years'};
+const PL1 = {y1: '1-year', y3: '3-year', y5: '5-year'};
+const ann = (c, n) => c == null ? null : (n === 1 ? c : (Math.pow(1 + c / 100, 1 / n) - 1) * 100);
+const ser = (r, who) => who === 'fund' ? r.fund : (who === 'sec' ? r.sector : r.bm);
+const val = (r, who, p, mode) => { const s = ser(r, who); if (!s || s[p] == null) return null; return mode === 'ann' ? ann(s[p], YRS[p]) : s[p]; };
+const gap = (r, p, mode, vs) => { const f = val(r, 'fund', p, mode), b = val(r, vs, p, mode); return f == null || b == null ? null : f - b; };
+const f1 = v => v == null ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const fs = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const tone = v => v == null ? {} : (Math.abs(v) < 0.05 ? {background: 'color-mix(in srgb, var(--mid) 22%, transparent)'} : {background: `color-mix(in srgb, var(${v < 0 ? '--neg' : '--pos'}) ${Math.round(10 + Math.min(Math.abs(v), 40) / 40 * 38)}%, transparent)`});
+const store = {get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }, del(k){ try { localStorage.removeItem(k); } catch (e) {} }};
+const isProxy = r => (r.bm && String(r.bm.src).startsWith('proxy')) || r.bm.name.includes('proxy');
+
+function Edit({k, init, label, gen}) {
+  const ref = useRef(null);
+  useEffect(() => { const s = store.get('ltc:' + k); ref.current.innerText = s != null ? s : init; }, [gen]);
+  return html`<div class="ed" contentEditable="true" suppressContentEditableWarning=${true} ref=${ref} role="textbox" aria-multiline="true" aria-label=${label} data-k=${k}
+    onBlur=${e => store.set('ltc:' + k, e.currentTarget.innerText)}></div>`;
+}
+
+function Seg({value, set, opts, label}) {
+  return html`<span><span class="lbl">${label}</span><span class="seg" role="group" aria-label=${label}>${opts.map(([v, t]) => html`<button key=${v} aria-pressed=${value === v} onClick=${() => set(v)}>${t}</button>`)}</span></span>`;
+}
+
+function Strip({rows, period, mode, vs, onPick}) {
+  const box = useRef(null);
+  const [w, setW] = useState(0);
+  const [tip, setTip] = useState(null);
+  useEffect(() => { const el = box.current; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect(); }, []);
+  const narrow = w < 560;
+  const groups = FR.map(f => ({f, pts: rows.filter(r => r.franchise === f).map(r => ({r, v: gap(r, period, mode, vs)})).filter(p => p.v != null)})).filter(g => g.pts.length);
+  const vals = groups.flatMap(g => g.pts.map(p => p.v));
+  const span0 = Math.max(10, ...vals.map(Math.abs));
+  const step = span0 > 60 ? 20 : span0 > 25 ? 10 : 5;
+  const lo = Math.floor(Math.min(-step, ...vals) / step) * step, hi = Math.ceil(Math.max(step, ...vals) / step) * step;
+  const labW = narrow ? 0 : 210, padL = 14, padR = 18, top = 26, rowH = narrow ? 50 : 38;
+  const H = top + groups.length * rowH + 10;
+  const x = v => labW + padL + (v - lo) / (hi - lo) * Math.max(10, w - labW - padL - padR);
+  const ticks = []; for (let t = lo; t <= hi + 1e-9; t += step) ticks.push(t);
+  const tk = narrow ? ticks.filter((t, i) => i % 2 === 0 || t === 0) : ticks;
+  const show = (e, p, cx, cy) => {
+    const b = ser(p.r, vs);
+    setTip({x: Math.min(Math.max(cx - 140, 4), Math.max(4, w - 284)), y: cy + 14, name: p.r.name,
+      line: `Fund ${f1(val(p.r, 'fund', period, mode))}% · ${b ? b.name : ''} ${f1(val(p.r, vs, period, mode))}%`, g: `${fs(p.v)}pp ${mode === 'ann' ? 'a year' : 'cumulative'}, ${PL[period]}`});
+  };
+  return html`<div class="fig" ref=${box} style=${{minHeight: H + 'px'}} onMouseLeave=${() => setTip(null)}>
+    ${w > 0 && html`<svg width=${w} height=${H} role="img" aria-label=${`Gap to ${vs === 'sec' ? 'sector' : 'benchmark'} over ${PL[period]} for each fund, by franchise`}>
+      ${tk.map(t => html`<g key=${'t' + t}><line x1=${x(t)} x2=${x(t)} y1=${top - 6} y2=${H - 6} stroke=${t === 0 ? 'var(--rule2)' : 'var(--rule)'} stroke-width=${t === 0 ? 1.5 : 1}/>
+        <text x=${x(t)} y=${top - 12} text-anchor="middle">${t > 0 ? '+' + t : t === 0 ? '0' : '−' + Math.abs(t)}</text></g>`)}
+      ${groups.map((g, gi) => {
+        const y0 = top + gi * rowH, cy = narrow ? y0 + 34 : y0 + rowH / 2;
+        const ahead = g.pts.filter(p => p.v > 0).length;
+        return html`<g key=${g.f}>
+          <line x1=${narrow ? 0 : 0} x2=${w} y1=${y0 + rowH} y2=${y0 + rowH} stroke="var(--rule)" stroke-dasharray="2 3"/>
+          <text x=${narrow ? 2 : 0} y=${narrow ? y0 + 14 : cy - 2} class="fl">${FM[g.f].short}</text>
+          <text x=${narrow ? 2 + FM[g.f].short.length * 7.6 + 10 : 0} y=${narrow ? y0 + 14 : cy + 14}>${ahead} of ${g.pts.length} ahead</text>
+          ${g.pts.map((p, i) => { const cx = x(p.v), yy = cy + (((i * 7) % 5) - 2) * 2.6; const col = Math.abs(p.v) < 0.05 ? 'var(--mid)' : p.v < 0 ? 'var(--neg)' : 'var(--pos)';
+            return html`<g key=${p.r.slug}><circle class="dot" cx=${cx} cy=${yy} r="6" fill=${col} stroke="var(--panel)" stroke-width="2"/>
+              <circle cx=${cx} cy=${yy} r="12" fill="transparent" tabIndex="0" style=${{cursor: 'pointer', outline: 'none'}} aria-label=${p.r.name + ' ' + fs(p.v) + 'pp'}
+                onMouseEnter=${e => show(e, p, cx, yy)} onFocus=${e => show(e, p, cx, yy)} onBlur=${() => setTip(null)} onClick=${() => onPick(p.r.slug)}/></g>`; })}
+        </g>`; })}
+    </svg>`}
+    ${tip && html`<div class="tip" style=${{left: tip.x + 'px', top: tip.y + 'px'}}><b>${tip.name}</b>${tip.line}<br/>Gap ${tip.g}</div>`}
+  </div>`;
+}
+
+function Detail({r, mode}) {
+  const per = ['y1', 'y3', 'y5', 'y10', 'si'];
+  const lab = {y1: '1y', y3: '3y', y5: '5y', y10: '10y', si: 'Launch'};
+  const px = [r.bm, r.sector, ...(r.alts || [])].find(s => s && String(s.src || '').startsWith('proxy:'));
+  const lines = [['Fund', r.fund], ['Benchmark: ' + r.bm.name, r.bm]].concat(r.sector && r.sector.name !== r.bm.name ? [['Sector: ' + r.sector.name, r.sector]] : []).concat((r.alts || []).map(a => [a.name, a]));
+  return html`<div class="detg">
+    <div><h3>All horizons, cumulative %</h3><div class="scroll"><table><thead><tr><th class="l"></th>${per.map(p => html`<th key=${p}>${lab[p]}</th>`)}</tr></thead>
+      <tbody>${lines.map(([n, s]) => html`<tr key=${n}><td class="l" style=${{whiteSpace: 'normal', maxWidth: '220px'}}>${n}</td>${per.map(p => html`<td key=${p} class="num">${f1(s[p])}</td>`)}</tr>`)}</tbody></table></div>
+      ${r.spx && html`<p class="edhint">S&P Capital IQ price change (adjusted close, excl. dividends): 1y ${fs(r.spx.y1)}%, 3y ${fs(r.spx.y3)}%, 5y ${fs(r.spx.y5)}% (source link unavailable).</p>`}
+    </div>
+    <div><h3>Notes</h3><ul>
+      <li>Shown: ${r.ltName}, ${r.cur}, as at ${r.asAt}. Your ticker: ${r.ticker} (${r.bbgName}).</li>
+      <li>Benchmark type: ${r.bmType === 'sector' ? 'peer sector average (stated comparator)' : r.bmType === 'cash' ? 'cash rate' : 'index'}${isProxy(r) ? ', proxy' : ''}.</li>
+      ${(r.flags || []).map((t, i) => html`<li key=${i}>${t}</li>`)}
+      <li>Source: <a href=${r.url}>${r.url.replace('https://www.', '')}</a>${px ? html`; proxy figures from <a href=${px.src.slice(6)}>${px.src.slice(6).replace('https://www.', '')}</a>` : ''}.</li>
+    </ul></div>
+  </div>`;
+}
+
+function App() {
+  const [period, setPeriod] = useState(store.get('ltc:period') || 'y5');
+  const [mode, setMode] = useState('cum');
+  const [vs, setVs] = useState('bm');
+  const [fr, setFr] = useState('All');
+  const [q, setQ] = useState('');
+  const [lag, setLag] = useState(false);
+  const [order, setOrder] = useState('list');
+  const [open, setOpen] = useState({});
+  const [gen, setGen] = useState(0);
+  const [msg, setMsg] = useState('');
+  useEffect(() => store.set('ltc:period', period), [period]);
+  const rows = useMemo(() => D.filter(r => (fr === 'All' || r.franchise === fr)
+      && (!q || (r.name + ' ' + r.ticker + ' ' + r.bm.name + ' ' + r.ltName).toLowerCase().includes(q.toLowerCase()))
+      && (!lag || (gap(r, period, mode, vs) ?? 1) < 0)), [fr, q, lag, period, mode, vs]);
+  const sorted = fr0 => { const g = rows.filter(r => r.franchise === fr0); if (order === 'list') return g;
+    const k = r => gap(r, period, mode, vs);
+    return [...g].sort((a, b) => { const A = k(a), B = k(b); if (A == null) return 1; if (B == null) return -1; return order === 'worst' ? A - B : B - A; }); };
+  const pick = slug => { setOpen(o => ({...o, [slug]: true})); const r = D.find(d => d.slug === slug); if (fr !== 'All' && r.franchise !== fr) setFr('All'); setTimeout(() => { const el = document.getElementById('row-' + slug); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60); };
+  const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); setMsg(ok); } catch (e) { setMsg('Copy was blocked by the browser.'); } setTimeout(() => setMsg(''), 3000); };
+  const csv = () => { const hd = ['Franchise', 'Fund', 'Ticker', 'Currency', vs === 'sec' ? 'Sector' : 'Benchmark', ...['y1', 'y3', 'y5'].flatMap(p => [`Fund ${p}`, `${vs === 'sec' ? 'Sector' : 'Bmk'} ${p}`, `Gap ${p} pp`]), 'Q1y', 'Q3y', 'Q5y', 'Basis', 'Source'];
+    const esc = s => { s = s == null ? '' : String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const r2 = v => v == null ? '' : v.toFixed(2);
+    const lines = rows.map(r => [r.franchise, r.name, r.ticker, r.cur, (ser(r, vs) || {}).name, ...['y1', 'y3', 'y5'].flatMap(p => [r2(val(r, 'fund', p, mode)), r2(val(r, vs, p, mode)), r2(gap(r, p, mode, vs))]), ...(['y1', 'y3', 'y5'].map(p => r.quart ? r.quart[p] : '')), mode === 'ann' ? 'annualised % (3y/5y)' : 'cumulative %', r.url].map(esc).join(','));
+    copy([hd.join(','), ...lines].join('\n'), `Copied ${rows.length} rows as CSV.`); };
+  const copyComm = () => { const parts = [...document.querySelectorAll('.ed')].map(e => { const k = e.dataset.k; const t = k === 'overall' ? 'Overall' : (FM[k] || {}).f || k; return t + '\n' + e.innerText.trim(); }); copy(parts.join('\n\n'), 'Commentary copied.'); };
+  const reset = () => { ['overall', ...FR].forEach(k => store.del('ltc:' + k)); setGen(g => g + 1); setMsg('Commentary reset to the original text.'); setTimeout(() => setMsg(''), 3000); };
+  const bmLabel = vs === 'sec' ? 'Sector' : 'Bmk';
+  const stat = (f0) => { const g = D.filter(r => r.franchise === f0); const v = g.map(r => gap(r, period, mode, vs)).filter(x => x != null); return {n: v.length, a: v.filter(x => x > 0).length, m: median(v)}; };
+
+  return html`<div>
+    <section class="panel" style=${{padding: '16px 16px 4px'}} aria-labelledby="ov">
+      <h2 id="ov">Where the gap sits</h2>
+      <p class="deck" style=${{fontSize: '15px', marginBottom: '8px'}}>Each dot is one fund: its return minus its ${vs === 'sec' ? 'IA or peer sector average' : 'benchmark'} over ${PL[period]}, ${mode === 'ann' ? 'annualised' : 'cumulative'}. Point at a dot for the figures; click it to open the fund's row.</p>
+      <div class="ctl" style=${{marginTop: '6px'}}>
+        <${Seg} label="Period" value=${period} set=${setPeriod} opts=${[['y1', '1 year'], ['y3', '3 years'], ['y5', '5 years']]}/>
+        <${Seg} label="Returns" value=${mode} set=${setMode} opts=${[['cum', 'Cumulative'], ['ann', 'Annualised']]}/>
+        <${Seg} label="Compare with" value=${vs} set=${setVs} opts=${[['bm', 'Benchmark'], ['sec', 'Sector']]}/>
+      </div>
+      <${Strip} rows=${D} period=${period} mode=${mode} vs=${vs} onPick=${pick}/>
+      <div class="legend"><span><i style=${{background: 'var(--pos)'}}></i>beats</span><span><i style=${{background: 'var(--neg)'}}></i>lags</span><span><i style=${{background: 'var(--mid)'}}></i>level</span><span>Left of the zero line lags, right beats. Funds without a ${PL1[period]} record are left out.</span></div>
+    </section>
+
+    <section style=${{margin: '18px 0'}} aria-labelledby="ac">
+      <h2 id="ac">Analyst view</h2>
+      <${Edit} k="overall" init=${M.overall} label="Overall commentary" gen=${gen}/>
+      <p class="edhint">Editable. Click to change; saved in this browser.</p>
+    </section>
+
+    <section aria-labelledby="tb">
+      <h2 id="tb">Fund by fund</h2>
+      <div class="ctl">
+        <div class="chips" role="group" aria-label="Franchise">${['All', ...FR].map(f => html`<button key=${f} class="chip" aria-pressed=${fr === f} onClick=${() => setFr(f)}>${f === 'All' ? 'All franchises' : FM[f].short}</button>`)}</div>
+      </div>
+      <div class="ctl">
+        <input type="search" id="q" placeholder="Search fund, ticker or index" value=${q} onChange=${e => setQ(e.target.value)} aria-label="Search funds"/>
+        <label style=${{display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '40px', fontSize: '14px'}}><input type="checkbox" id="lag" checked=${lag} onChange=${e => setLag(e.target.checked)} style=${{width: '20px', height: '20px'}}/>Lagging over ${PL[period]} only</label>
+        <label style=${{fontSize: '14px'}}><span class="lbl">Order</span><select id="order" value=${order} onChange=${e => setOrder(e.target.value)}><option value="list">Your list</option><option value="worst">Worst ${PL[period]} gap first</option><option value="best">Best ${PL[period]} gap first</option></select></label>
+        <button class="btn" onClick=${csv}>Copy table as CSV</button>
+        <span role="status" style=${{fontSize: '13px', color: 'var(--ink2)'}}>${msg}</span>
+      </div>
+      <div class="panel scroll">
+        <table>
+          <thead>
+            <tr><th class="l sticky" rowspan="2" style=${{verticalAlign: 'bottom', borderBottom: '2px solid var(--rule2)', textAlign: 'left'}}>Fund</th><th class="l hide-s" rowspan="2" style=${{verticalAlign: 'bottom', borderBottom: '2px solid var(--rule2)', textAlign: 'left'}}>${vs === 'sec' ? 'Sector' : 'Benchmark'}</th>
+              ${['y1', 'y3', 'y5'].map(p => html`<th key=${p} colspan="3" class="sep">${PL[p]}</th>`)}<th colspan="3" class="sep">Quartile</th></tr>
+            <tr>${['y1', 'y3', 'y5'].map(p => html`<${React.Fragment} key=${p}><th class="sep">Fund</th><th>${bmLabel}</th><th>Gap</th></${React.Fragment}>`)}<th class="sep">1y</th><th>3y</th><th>5y</th></tr>
+          </thead>
+          <tbody>
+            ${FR.filter(f => rows.some(r => r.franchise === f)).map(f => { const s = stat(f); return html`<${React.Fragment} key=${f}>
+              <tr class="grp"><td colspan="14"><b>${f}</b><span>${s.a} of ${s.n} ahead over ${PL[period]}${s.m != null ? ` · median gap ${fs(s.m)}pp` : ''}</span></td></tr>
+              ${sorted(f).map(r => html`<${React.Fragment} key=${r.slug}>
+                <tr id=${'row-' + r.slug}>
+                  <td class="l sticky"><button class="fund" aria-expanded=${!!open[r.slug]} onClick=${() => setOpen(o => ({...o, [r.slug]: !o[r.slug]}))}>${r.name}${isProxy(r) ? html`<span class="tag">proxy</span>` : ''}${r.trust ? html`<span class="tag">NAV</span>` : ''}<small>${r.ticker} · ${r.cur}${(r.flags || []).length ? ` · ${r.flags.length} note${r.flags.length > 1 ? 's' : ''}` : ''}</small></button></td>
+                  <td class="bm hide-s">${(ser(r, vs) || {name: '–'}).name}</td>
+                  ${['y1', 'y3', 'y5'].map(p => { const g = gap(r, p, mode, vs); return html`<${React.Fragment} key=${p}><td class="num sep">${f1(val(r, 'fund', p, mode))}</td><td class="num">${f1(val(r, vs, p, mode))}</td><td class="num"><span class="d" style=${tone(g)}>${fs(g)}</span></td></${React.Fragment}>`; })}
+                  ${['y1', 'y3', 'y5'].map((p, i) => { const qv = r.quart ? r.quart[p] : null; return html`<td key=${p} class=${'num' + (i === 0 ? ' sep' : '')}><span class=${'q' + (qv === 4 ? ' q4' : qv === 1 ? ' q1' : '')}>${qv || '–'}</span></td>`; })}
+                </tr>
+                ${open[r.slug] && html`<tr class="det"><td colspan="14"><${Detail} r=${r} mode=${mode}/></td></tr>`}
+              </${React.Fragment}>`)}
+            </${React.Fragment}>`; })}
+            ${!rows.length && html`<tr><td colspan="14" class="l" style=${{padding: '20px'}}>No funds match. Clear the search or the "lagging only" filter.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+      <p class="edhint">Returns in %, gap in percentage points; ${mode === 'ann' ? '3- and 5-year figures annualised' : 'cumulative'}. Quartile: FE sector rank of the primary class (1 best, 4 worst; trusts and some ex-River funds unranked). Click a fund for every horizon, the alternative indices, sources and notes.</p>
+    </section>
+
+    <section style=${{marginTop: '28px'}} aria-labelledby="fn">
+      <div style=${{display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'baseline', justifyContent: 'space-between'}}>
+        <h2 id="fn">Franchise notes</h2>
+        <span style=${{display: 'flex', gap: '8px', flexWrap: 'wrap'}}><button class="btn" onClick=${copyComm}>Copy commentary</button><button class="btn" onClick=${reset}>Reset commentary</button></span>
+      </div>
+      <div class="cards">${M.fr.map(x => { const s = stat(x.f); return html`<article class="panel card" key=${x.f}>
+        <h3>${x.f}</h3>
+        <p class="st">${s.a} of ${s.n} ahead over ${PL[period]}${s.m != null ? `, median gap ${fs(s.m)}pp` : ''} vs ${vs === 'sec' ? 'sector' : 'benchmark'}</p>
+        ${x.desc && html`<p class="desc">${x.desc}</p>`}
+        <${Edit} k=${x.f} init=${x.c} label=${'Commentary on ' + x.f} gen=${gen}/>
+        ${x.note && html`<p class="yn">Your list note: ${x.note}</p>`}
+      </article>`; })}</div>
+    </section>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('app')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>

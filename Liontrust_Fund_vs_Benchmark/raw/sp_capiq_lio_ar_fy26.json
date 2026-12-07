@@ -1,0 +1,20 @@
+{
+ "tool": "S&P Global Adaptive Retrieval retrieve_data",
+ "query": "Liontrust Special Situations Fund performance versus benchmark over 1 year, 3 years and 5 years",
+ "routed_agent": "xpf_filings_unstructured",
+ "session_id": "80a02aa1-1e28-424a-bc9b-1388fc4dcff8",
+ "document": "LIO AR 2026-03-31 (Liontrust Asset Management PLC annual report, CapIQ Pro mid=265252253)",
+ "sources": {
+  "quartile_table": "https://www.capitaliq.spglobal.com/apisv3/spg-webplatform-core/docviewer?mid=265252253&start=%7B%22node%22%3A620%2C%22offset%22%3A0%2C%22documentType%22%3A%22pdf%22%7D&limit=%7B%22node%22%3A1102%2C%22offset%22%3A9%2C%22documentType%22%3A%22pdf%22%7D&loadSelection=1",
+  "section_intro": "https://www.capitaliq.spglobal.com/apisv3/spg-webplatform-core/docviewer?mid=265252253&start=%7B%22node%22%3A472%2C%22offset%22%3A0%2C%22documentType%22%3A%22pdf%22%7D&limit=%7B%22node%22%3A616%2C%22offset%22%3A5%2C%22documentType%22%3A%22pdf%22%7D&loadSelection=1",
+  "table_notes": "https://www.capitaliq.spglobal.com/apisv3/spg-webplatform-core/docviewer?mid=265252253&start=%7B%22node%22%3A1293%2C%22offset%22%3A0%2C%22documentType%22%3A%22pdf%22%7D&limit=%7B%22node%22%3A1470%2C%22offset%22%3A8%2C%22documentType%22%3A%22pdf%22%7D&loadSelection=1"
+ },
+ "quality": "The table came back as OCR text with the quartile figures largely unreadable (e.g. \"EOD 1\", \"O00m 4\", \"DOON\"). Only the fund names and launch / manager-appointment dates are reliable, so no quartile values from it are used in the dashboard.",
+ "notes_text_extracted": [
+  "Source: Financial Express to 31 March 2026 as at 21 April 2026, bid-bid, total return, net of fees, based on primary share class.",
+  "Liontrust Global Smaller Companies Fund moved from the Global Equities team to the Economic Advantage team on 14 January 2025.",
+  "The Liontrust GF Strategic Bond Fund changed name to the Liontrust GF Global Corporate Bond Fund on the 14 November 2025.",
+  "MA Explorer funds had an objective change on 05 April 2023 and rankings are shown from then.",
+  "The MA Dynamic Passive fund range, MA Blended fund range, and the Russia Fund [suspended] are not included, as they are in IA sectors that are not rankable."
+ ]
+}
