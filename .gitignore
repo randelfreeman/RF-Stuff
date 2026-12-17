@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+~$*
+# Private style references (e.g. internal IC decks) - keep local, repo is public
+examples/private/

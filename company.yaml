@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+#  THE ONLY FILE YOU NEED TO EDIT BETWEEN COMPANIES
+#  (or skip editing entirely and run:  /dd <TICKER>   then   /ic-memo <TICKER>)
+# ---------------------------------------------------------------------------
+
+company:
+  name: ""                  # full legal / common name, e.g. "EPAM Systems, Inc."
+  ticker: ""                # FactSet ticker-region, e.g. EPAM-US, SAP-DE, 7203-JP, 005440-KR
+  bloomberg_ticker: ""      # optional, used in report headers, e.g. "EPAM US"
+  reporting_currency: ""    # optional – leave blank to take from FactSet
+
+analysis:
+  as_of_date: ""                         # blank = today
+  history_years: 5                       # segment / KPI / valuation history window
+  ma_lookback_years: 5                   # comparable-transaction window
+  own_acquisitions_years: 10             # company's own acquisition history
+  forecast_years: 3                      # forward EPS projection horizon
+
+# Optional overrides – leave empty and the analysis will pick peers itself
+# (FactSet RBICS / supply-chain competitors + web research).
+peers:
+  listed: []          # e.g. ["ACN-US", "GLOB-US", "DAVA-US", "INFY-IN"]
+  unlisted: []        # e.g. ["GlobalLogic (Hitachi)", "Thoughtworks (Apax)"]
+
+# Optional: specific angles you want emphasised this time
+focus_notes: ""       # e.g. "Activist letter received; assess take-private optionality"

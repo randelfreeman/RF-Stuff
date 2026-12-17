@@ -1,0 +1,374 @@
+{
+  "_readme": "Copy to YYYY-MM-DD_<Company>_<Ticker>/ic_deck.json, replace every TBD, then: python tools/build_ic_deck.py YYYY-MM-DD_<Company>_<Ticker>/ic_deck.json --pdf. Structure mirrors examples/EPAM_IC_Memo.pptx. Keys starting with _ are notes and are ignored. Set \"skip\": true on any slide that does not apply (e.g. activist slides when there is no campaign). Image paths are relative to this file. Inline markup: **bold**, [red]..[/red], [blue]..[/blue], [green]..[/green]. Every slide title is an ACTION TITLE: the conclusion, not the topic.",
+
+  "meta": {
+    "company": "TBD Company legal name",
+    "ticker_display": "TBD e.g. NYSE: EPAM",
+    "file_stem": "TBD FactSet ticker e.g. EPAM-US",
+    "recommendation": "TBD BUY | SELL | SHORT | HOLD | WATCH",
+    "ref_price": "TBD $114.80 (28 Aug 2026)",
+    "date": "TBD 2 September 2026"
+  },
+
+  "slides": [
+    {
+      "_slide": "1 Cover", "_source": "Exec summary, valuation, scenarios",
+      "type": "cover",
+      "question": "TBD the central question, e.g. Is the AI Sell-Off Overdone?",
+      "target_text": "TBD 12-MO TARGET: $150 (+31%)",
+      "meta": [
+        {"label": "Reference price", "value": "TBD $114.80 (28 Aug 2026)"},
+        {"label": "52-wk range", "value": "TBD $73.06–$222.53"},
+        {"label": "Mkt cap", "value": "TBD ~$5.9bn"},
+        {"label": "Net cash / (debt)", "value": "TBD ~$0.77bn"}
+      ],
+      "stats": [
+        {"value": "TBD 5.5x", "label": "TBD EV/EBITDA vs. 24.9x 10-yr median"},
+        {"value": "TBD ~10%", "label": "TBD Free cash flow yield"},
+        {"value": "TBD $151", "label": "Probability-weighted expected value"}
+      ]
+    },
+
+    {
+      "_slide": "2 Executive summary", "_source": "DD Exec Summary, Bull/Bear, Scenarios, Shareholders (short interest)",
+      "type": "content", "kicker": "Executive summary", "tag": "Recommendation",
+      "title": "TBD Buy: the market is pricing X in a business still doing Y",
+      "kpis": [
+        {"value": "TBD 5.5x", "label": "TBD EV/EBITDA vs 10-yr median"},
+        {"value": "TBD 8.7x", "label": "TBD Fwd P/E"},
+        {"value": "TBD ~10%", "label": "TBD FCF yield"},
+        {"value": "TBD $150", "label": "TBD 12-mo fair value (+x%)", "color": "blue"},
+        {"value": "TBD 27.5%", "label": "TBD Bear-case probability we assign"}
+      ],
+      "columns": [
+        {"blocks": [
+          {"heading": "Why now — TBD forces converging"},
+          {"bullets": ["TBD **Valuation:** ...", "TBD **Catalyst:** ...", "TBD **Evidence:** ...", "TBD **Balance sheet:** ..."]}
+        ]},
+        {"blocks": [
+          {"heading": "What has to go right"},
+          {"bullets": ["TBD ...", "TBD ...", "TBD ..."], "marker": "grey"},
+          {"callout": "TBD **Position sizing:** core vs event-driven; short interest; volatility"}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "3 Business overview", "_source": "DD 0 Layman guide, 2 Business model, 6 Segments, FactSet GeoRev/RBICS",
+      "type": "content", "kicker": "Business overview", "tag": "Context",
+      "title": "TBD Company at a glance",
+      "columns": [
+        {"blocks": [
+          {"subheading": "What it does"},
+          {"bullets": ["TBD layman description", "TBD scale: employees, countries", "TBD revenue model / contract terms"], "marker": "grey", "size": 16},
+          {"subheading": "TBD FY revenue by segment ($m)"},
+          {"table": {"columns": ["Segment", "% rev FYxx", "Latest growth"], "rows": [["TBD", "TBD", "[green]+x%[/green]"]], "widths": [2.2, 1, 1], "size": 15}}
+        ]},
+        {"blocks": [
+          {"subheading": "TBD Growth by geography (FactSet GeoRev / reported)"},
+          {"image": "charts/geo_growth.png", "height": 3.2},
+          {"callout": "TBD **Read-through:** what the segment / geography mix tells you"}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "4 The setup", "_source": "DD 1 Stock price analysis (>10% moves), 22 Timeline",
+      "type": "content", "kicker": "The setup", "tag": "Context",
+      "title": "TBD A x% de-rating from the [date] peak",
+      "columns": [
+        {"width": 1.6, "blocks": [{"image": "charts/price_history.png", "height": 7.2, "caption": "TBD Source: FactSet GlobalPrices"}]},
+        {"blocks": [
+          {"subheading": "Key catalysts"},
+          {"text": "[blue]TBD NOV 2021[/blue]", "size": 15}, {"text": "TBD what happened, move %", "size": 15},
+          {"text": "[blue]TBD DATE[/blue]", "size": 15}, {"text": "TBD what happened, move %", "size": 15}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "5 Q1 valuation vs history", "_source": "DD 10 Peer analysis (historical ranges), FactSet Metrics + EstimatesConsensus",
+      "type": "content", "kicker": "Question 1 — Is TBD undervalued?", "tag": "Valuation",
+      "title": "TBD Cheap on every absolute measure, vs. its own history",
+      "columns": [
+        {"width": 1.15, "blocks": [
+          {"table": {"columns": ["Metric", "Current", "10-yr med", "10-yr low", "10-yr high"], "highlight_col": 1,
+                     "rows": [["EV/EBITDA", "TBD", "TBD", "TBD", "TBD"], ["EV/Sales", "TBD", "TBD", "TBD", "TBD"], ["Fwd P/E", "TBD", "TBD", "TBD", "TBD"], ["Trailing P/E", "TBD", "TBD", "TBD", "TBD"], ["FCF yield", "TBD", "TBD", "TBD", "TBD"]]}},
+          {"subheading": "TBD FactSet consensus confirms the discount into FY+2"},
+          {"table": {"header": "blue", "columns": ["", "LTM", "NTM", "FY1", "FY2", "FY3"],
+                     "rows": [["EV/EBITDA", "TBD", "TBD", "TBD", "TBD", "TBD"], ["EV/Sales", "TBD", "TBD", "TBD", "TBD", "TBD"], ["Div. yield", "TBD", "TBD", "TBD", "TBD", "TBD"]], "bold_first": false}}
+        ]},
+        {"style": "bar", "blocks": [
+          {"heading": "What today's multiple implies"},
+          {"text": ["TBD implied perpetuity growth / FCF maths", "TBD vs closest comps", "TBD each 1x re-rating = $x/share", "TBD the realistic re-rating bar"], "size": 16.5}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "6 Q1 peer regressions", "_source": "DD 10 regression — tools/peer_regression.py (TEV/Sales x, EBIT margin y)",
+      "type": "content", "kicker": "Question 1 — Is TBD undervalued?", "tag": "Valuation",
+      "title": "TBD Peer regressions say X is the statistical outlier — cheap",
+      "columns": [
+        {"blocks": [{"subheading": "TEV/Sales vs. EBIT margin"}, {"image": "peer_regression.png", "height": 5.6, "caption": "TBD Regression (peers): y = a + b·x, R² = x; implied fair TEV/Sales x vs actual x"}]},
+        {"blocks": [{"subheading": "TBD second lens, e.g. P/B vs ROC or EV/EBITDA vs growth"}, {"image": "charts/regression_2.png", "height": 5.6, "caption": "TBD regression stats"}]}
+      ],
+      "footnote": "TBD Peer set: names (consensus basis). Conclusion in one line."
+    },
+
+    {
+      "_slide": "7 Q1 price vs estimates", "_source": "DD 7/8 FactSet EstimatesConsensus revisions vs GlobalPrices",
+      "type": "content", "kicker": "Question 1 — Is TBD undervalued?", "tag": "Valuation",
+      "title": "TBD Share price collapsed; EPS estimates barely moved",
+      "columns": [
+        {"width": 1.4, "blocks": [{"image": "charts/price_vs_eps.png", "height": 5.8}]},
+        {"blocks": [
+          {"subheading": "FactSet consensus EPS"},
+          {"kpis": [{"value": "TBD $13.15", "label": "FY1 EPS"}, {"value": "TBD $14.07", "label": "FY2 EPS"}], "height": 1.6},
+          {"bullets": ["TBD revisions over the de-rating window", "TBD share price move over same window", "TBD conclusion: multiple, not earnings, did the work"], "marker": "grey", "size": 15.5}
+        ]}
+      ],
+      "bar": "TBD **Reading:** what the market would have to believe vs what sell-side numbers say"
+    },
+
+    {
+      "_slide": "8 Q2 margin tension", "_source": "DD 6 KPIs & segment margins, 7 Recent earnings",
+      "type": "content", "kicker": "Question 2 — Value trap, or will margins re-rate the stock?", "tag": "Value trap?",
+      "title": "TBD The central tension: short-term margin up, multi-year trend down",
+      "columns": [
+        {"width": 1.4, "blocks": [{"image": "charts/margin_history.png", "height": 6.4, "caption": "TBD margin band commentary"}]},
+        {"blocks": [
+          {"callout": "TBD **Bull case: this time the margin move sticks** — evidence"},
+          {"callout": "TBD **Bear case: it's a lag** — evidence"},
+          {"callout": "TBD **Swing factor:** every 100bp of margin = $x/share", "accent": "blue"}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "9 Q2 quality of earnings", "_source": "DD 21 Red flags (quality of earnings, cash conversion, working capital)",
+      "type": "content", "kicker": "Question 2 — Value trap, or will margins re-rate the stock?", "tag": "Diligence",
+      "title": "TBD Quality-of-earnings watch item: cash flow is not confirming the EPS beat",
+      "kpis": [
+        {"value": "[red]TBD -$2m[/red]", "label": "TBD OCF"},
+        {"value": "[red]TBD -$18m[/red]", "label": "TBD FCF"},
+        {"value": "[blue]TBD +22%[/blue]", "label": "TBD EPS growth"},
+        {"value": "TBD $1,268m", "label": "TBD Receivables"}
+      ],
+      "columns": [
+        {"width": 1.4, "blocks": [{"subheading": "TBD Balance-sheet evidence (FactSet, quarterly)"}, {"image": "charts/qoe.png", "height": 4.3}]},
+        {"style": "grey", "accent": "red", "blocks": [{"heading": "Why this matters"}, {"text": ["TBD", "TBD", "TBD"], "size": 15.5}]}
+      ]
+    },
+
+    {
+      "_slide": "10 Q2 scenarios", "_source": "DD 19 Scenario analysis, 8 Forward projection",
+      "type": "scenarios", "kicker": "Question 2 — Value trap, or will margins re-rate the stock?", "tag": "Scenarios",
+      "title": "TBD Probability-weighted outcome supports the case",
+      "cases": [{"name": "Bear", "prob": "TBD 27.5%"}, {"name": "Base", "prob": "TBD 50%"}, {"name": "Bull", "prob": "TBD 22.5%"}],
+      "rows": [
+        ["Revenue CAGR", "TBD", "TBD", "TBD"],
+        ["Op. margin (exit yr)", "TBD", "TBD", "TBD"],
+        ["EPS (exit yr)", "TBD", "TBD", "TBD"],
+        ["Exit P/E multiple", "TBD", "TBD", "TBD"],
+        ["Value / share (exit yr)", "TBD", "TBD", "TBD"],
+        ["Discounted to today (10%)", "TBD", "TBD", "TBD"],
+        ["**Return from current**", "[red]TBD[/red]", "[blue]TBD[/blue]", "[blue]TBD[/blue]"]
+      ],
+      "note": "TBD Asymmetry statement",
+      "pw_value": "TBD $151",
+      "pw_text": "TBD expected value (+x% from $y) — vs our target",
+      "pw_note": "TBD our bear probability vs what the market is pricing"
+    },
+
+    {
+      "_slide": "11 Q3 special situation — event", "_source": "DD 14 Shareholders/Activists, 11 M&A, 15 Strategic initiatives, 16 Stakes",
+      "_note": "Event-driven lens: activist campaign, spin/demerger, restructuring, strategic review, index event. Set skip:true if none.",
+      "type": "content", "kicker": "Question 3 — Is this a special situation?", "tag": "TBD Activism / Event",
+      "title": "TBD Yes: [activist/event] on [date]",
+      "columns": [
+        {"blocks": [
+          {"callout": "TBD **Activist LP — x% stake — Letter, date** \n *key quote*"},
+          {"subheading": "The specific ask"},
+          {"text": ["TBD", "TBD"], "size": 15.5}
+        ]},
+        {"blocks": [
+          {"subheading": "Why the setup favours the activist / event"},
+          {"bullets": ["TBD controlling holder?", "TBD governance changes", "TBD register composition", "TBD price vs 52-wk"], "marker": "grey", "size": 15.5},
+          {"subheading": "What we'd watch next"},
+          {"bullets": ["TBD", "TBD"], "marker": "grey", "size": 15.5}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "12 Q3 activist track record", "_source": "DD 14 + web research on the activist",
+      "type": "content", "kicker": "Question 3 — Is this a special situation?", "tag": "Activism",
+      "title": "TBD Activist's track record: credible / settlement-seeking / new to the sector",
+      "columns": [
+        {"width": 1.3, "blocks": [
+          {"subheading": "Track record"},
+          {"text": ["TBD founded, philosophy", "TBD campaign 1 — outcome", "TBD campaign 2 — outcome", "TBD pattern"], "size": 15.5},
+          {"subheading": "The gap"},
+          {"text": "TBD", "size": 15.5}
+        ]},
+        {"style": "dark", "blocks": [
+          {"subheading": "Our probability read"},
+          {"bars": [
+            {"label": "TBD Most likely outcome", "value": "TBD 65–75%", "highlight": true, "text": "TBD"},
+            {"label": "TBD Board seat(s)", "value": "TBD 30–40%", "text": "TBD"},
+            {"label": "TBD Formal sale process", "value": "TBD 15–20%", "text": "TBD"}
+          ]}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "13 Q4 takeover target", "_source": "DD 11 M&A — comparable transactions (FactSet MergersAcquisitions), Ownership",
+      "type": "content", "kicker": "Question 4 — Take-private or acquisition target?", "tag": "M&A",
+      "title": "TBD Yes, credibly — for the first time in its listed history",
+      "columns": [
+        {"width": 1.4, "blocks": [
+          {"subheading": "TBD Precedent transactions in [sector]"},
+          {"table": {"columns": ["Target", "Acquirer", "Date", "Terms / multiples"], "numeric": false, "widths": [1.2, 1.2, 0.6, 2.6], "size": 14,
+                     "rows": [["TBD", "TBD", "TBD", "TBD EV, EV/Sales, EV/EBITDA, premium"]]}},
+          {"subheading": "TBD Why X is a more credible target than at any point"},
+          {"text": ["TBD **Valuation:** ...", "TBD **Clean balance sheet:** ...", "TBD **Founder / control transition:** ...", "TBD **Proven PE appetite:** ..."], "size": 14.5}
+        ]},
+        {"style": "grey", "blocks": [
+          {"subheading": "Sector M&A backdrop"},
+          {"kpis": [{"value": "TBD 10.7x", "label": "TBD global median M&A EV/EBITDA"}, {"value": "TBD 12.6x", "label": "TBD PE-led deals"}], "height": 1.6},
+          {"text": ["TBD", "TBD"], "size": 15}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "14 Q4 takeout price & obstacles", "_source": "DD 11 takeout multiples, 9 Capital structure",
+      "type": "content", "kicker": "Question 4 — Take-private or acquisition target?", "tag": "M&A",
+      "title": "TBD Implied takeout price and the obstacles to a deal",
+      "columns": [
+        {"width": 1.3, "blocks": [
+          {"table": {"columns": ["Scenario", "EV/EBITDA", "Implied $/sh", "Premium"], "widths": [2.2, 1, 1, 1], "highlight_col": 3,
+                     "rows": [["Opportunistic PE (floor)", "TBD", "TBD", "TBD"], ["Competitive PE / sector median", "TBD", "TBD", "TBD"], ["Strategic buyer w/ synergies", "TBD", "TBD", "TBD"], ["Peak-cycle strategic", "TBD", "TBD", "TBD"]]}},
+          {"text": "TBD realistic range and basis (FY EBITDA, net cash, share count)", "size": 14, "italic": true},
+          {"subheading": "Potential acquirers"},
+          {"text": ["TBD **Strategic:** names — rationale", "TBD **Financial sponsors:** names — precedent"], "size": 15}
+        ]},
+        {"style": "grey", "accent": "red", "blocks": [
+          {"subheading": "Obstacles to a deal"},
+          {"text": ["TBD **...:** ...", "TBD **...:** ...", "TBD **...:** ...", "TBD **...:** ..."], "size": 15}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "15 Q5 key debate — bull evidence", "_source": "DD 3 Macro, 4 Moats, 6 KPIs, 7 Earnings, 18 Bull case",
+      "_note": "Q5 is the company-specific KEY DEBATE (for EPAM: 'Is AI a threat or a growth engine?'). Rename kicker accordingly.",
+      "type": "content", "kicker": "Question 5 — TBD the key debate?", "tag": "TBD Debate",
+      "title": "TBD The bull evidence in one sentence",
+      "columns": [
+        {"width": 1.3, "blocks": [
+          {"image": "charts/debate_bull.png", "height": 4.4, "caption": "TBD"},
+          {"kpis": [{"value": "TBD >11%", "label": "TBD"}, {"value": "TBD 6", "label": "TBD"}, {"value": "TBD +190bp", "label": "TBD"}], "height": 1.6}
+        ]},
+        {"style": "dark", "blocks": [{"heading": "TBD Why this is accretive, not dilutive"}, {"text": ["TBD", "TBD", "TBD"], "size": 16}]}
+      ]
+    },
+
+    {
+      "_slide": "16 Q5 key debate — bear evidence", "_source": "DD 18 Bear case, 21 Devil's advocate, SupplyChainV2 competitors",
+      "type": "content", "kicker": "Question 5 — TBD the key debate?", "tag": "TBD Debate",
+      "title": "TBD The bear counter-case is visible in the same data set",
+      "columns": [
+        {"width": 1.0, "blocks": [{"subheading": "TBD chart heading"}, {"image": "charts/debate_bear.png", "height": 3.6}]},
+        {"width": 1.0, "blocks": [
+          {"subheading": "TBD The mechanism"}, {"text": ["TBD", "TBD"], "size": 15},
+          {"subheading": "TBD The most dangerous competitor isn't who bulls think"}, {"text": ["TBD", "TBD"], "size": 15}
+        ]}
+      ]
+    },
+
+    {
+      "_slide": "17 Q5 net verdict", "_source": "Synthesis",
+      "type": "content", "kicker": "Question 5 — TBD the key debate?", "tag": "TBD Debate",
+      "title": "TBD Net verdict: one sentence",
+      "columns": [
+        {"style": "grey", "blocks": [{"heading": "TBD Evidence it is a tailwind"}, {"text": ["TBD", "TBD", "TBD", "TBD"], "size": 15.5}]},
+        {"style": "dark", "blocks": [{"heading": "TBD Evidence it is a structural threat"}, {"text": ["TBD", "TBD", "TBD", "TBD"], "size": 15.5}]}
+      ],
+      "footnote": "TBD Bottom line: ... what the next 2–3 quarters must show"
+    },
+
+    {
+      "_slide": "18 Balance sheet & capital allocation", "_source": "DD 9 Capital structure, 17 Dividends & buybacks, 12 Management capital allocation",
+      "type": "content", "kicker": "Balance sheet & capital allocation", "tag": "Capital",
+      "title": "TBD A fortress balance sheet that pays investors to wait",
+      "kpis": [
+        {"value": "TBD $769m", "label": "TBD Net cash (date)"},
+        {"value": "TBD $700m", "label": "TBD Revolver, maturity"},
+        {"value": "TBD $450m", "label": "TBD Remaining buyback authorisation"},
+        {"value": "TBD -0.8x", "label": "TBD Net debt / EBITDA"}
+      ],
+      "columns": [
+        {"width": 1.2, "blocks": [{"subheading": "TBD Buyback pace and accretion ($m)"}, {"image": "charts/buybacks.png", "height": 4.3}]},
+        {"style": "bar", "blocks": [{"heading": "The legitimate criticism"}, {"text": ["TBD", "TBD", "TBD", "TBD"], "size": 15}]}
+      ]
+    },
+
+    {
+      "_slide": "19 Catalyst calendar", "_source": "DD 22 Timeline, FactSet CalendarEvents",
+      "type": "calendar", "kicker": "Catalyst calendar", "tag": "Catalysts",
+      "title": "TBD The next two quarters resolve most of the open questions",
+      "events": [
+        {"date": "TBD 29 Oct 2026", "event": "TBD Q3 results", "why": "TBD the question it answers", "priority": "CRITICAL"},
+        {"date": "TBD", "event": "TBD", "why": "TBD", "priority": "HIGH"},
+        {"date": "TBD", "event": "TBD", "why": "TBD", "priority": "CRITICAL"},
+        {"date": "TBD Ongoing", "event": "TBD", "why": "TBD", "priority": "HIGH"},
+        {"date": "TBD", "event": "TBD", "why": "TBD", "priority": "CRITICAL"}
+      ]
+    },
+
+    {
+      "_slide": "20 Key risks", "_source": "DD 18 Bear case, 21 Red flags, pre-mortem",
+      "type": "tiles", "kicker": "Key risks", "tag": "Risks",
+      "title": "What would make this thesis wrong",
+      "tiles": [
+        {"title": "TBD Risk 1", "text": "TBD", "severity": "high"},
+        {"title": "TBD Risk 2", "text": "TBD"},
+        {"title": "TBD Risk 3", "text": "TBD"},
+        {"title": "TBD Risk 4", "text": "TBD"},
+        {"title": "TBD Risk 5", "text": "TBD"},
+        {"title": "TBD Risk 6", "text": "TBD"}
+      ]
+    },
+
+    {
+      "_slide": "21 Our activist agenda", "_source": "DD 20 Management questions, 12 Management, 13 Board, 17 Capital return",
+      "_note": "What we would push for if we escalate (engagement / letter / board seat). Set skip:true for a pure passive long or a short.",
+      "type": "numbered", "kicker": "If we escalate: our own activist agenda", "tag": "Our agenda",
+      "title": "TBD Building on [existing activist / the setup]",
+      "items": [
+        {"title": "TBD Capital return ask", "text": "TBD rationale and sizing"},
+        {"title": "TBD Dividend / payout policy", "text": "TBD"},
+        {"title": "TBD Disclosure ask", "text": "TBD"},
+        {"title": "TBD Incentive alignment", "text": "TBD"},
+        {"title": "TBD Board refresh", "text": "TBD"},
+        {"title": "TBD Strategic-review fallback", "text": "TBD"}
+      ]
+    },
+
+    {
+      "_slide": "22 IC decision", "_source": "Synthesis",
+      "type": "decision",
+      "stats": [
+        {"value": "TBD $150", "label": "TBD 12-mo fair value (+x%)"},
+        {"value": "TBD 5.5x", "label": "TBD EV/EBITDA — near all-time low"},
+        {"value": "TBD ~10%", "label": "TBD FCF yield"},
+        {"value": "TBD 5", "label": "reasons to own it now"}
+      ],
+      "reasons": ["TBD", "TBD", "TBD", "TBD", "TBD"],
+      "sizing": ["TBD sizing: core vs event-driven", "TBD hard reassessment trigger (dated)", "TBD what to track as separate catalyst"]
+    }
+  ]
+}
