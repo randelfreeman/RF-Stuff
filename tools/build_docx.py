@@ -2,7 +2,7 @@
 """Convert a Markdown due-diligence report into a printable, styled DOCX.
 
 Usage:
-    python tools/build_docx.py reports/AAPL-US/AAPL-US_DD_Report.md [-o out.docx] [--landscape]
+    python tools/build_docx.py 2026-12-17_EPAM_Systems_EPAM/EPAM_DD_Report.md [-o out.docx] [--landscape]
 
 Supports: # headings (1-4), paragraphs, **bold**, *italic*, `code`, [links](url),
 - / * bullets (nested by 2 spaces), 1. numbered lists, > callouts, --- rules,

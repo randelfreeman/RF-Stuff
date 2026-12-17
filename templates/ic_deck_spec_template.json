@@ -1,5 +1,5 @@
 {
-  "_readme": "Copy to reports/<TICKER>/ic_deck.json, replace every TBD, then: python tools/build_ic_deck.py reports/<TICKER>/ic_deck.json --pdf. Structure mirrors examples/EPAM_IC_Memo.pptx. Keys starting with _ are notes and are ignored. Set \"skip\": true on any slide that does not apply (e.g. activist slides when there is no campaign). Image paths are relative to this file. Inline markup: **bold**, [red]..[/red], [blue]..[/blue], [green]..[/green]. Every slide title is an ACTION TITLE: the conclusion, not the topic.",
+  "_readme": "Copy to YYYY-MM-DD_<Company>_<Ticker>/ic_deck.json, replace every TBD, then: python tools/build_ic_deck.py YYYY-MM-DD_<Company>_<Ticker>/ic_deck.json --pdf. Structure mirrors examples/EPAM_IC_Memo.pptx. Keys starting with _ are notes and are ignored. Set \"skip\": true on any slide that does not apply (e.g. activist slides when there is no campaign). Image paths are relative to this file. Inline markup: **bold**, [red]..[/red], [blue]..[/blue], [green]..[/green]. Every slide title is an ACTION TITLE: the conclusion, not the topic.",
 
   "meta": {
     "company": "TBD Company legal name",

@@ -4,10 +4,10 @@
 # ---------------------------------------------------------------------------
 
 company:
-  name: "Impax Asset Management plc"     # full legal / common name
-  ticker: "IPX-GB"                       # FactSet-style ticker-region (e.g. AAPL-US, IPX-GB, SAP-DE, 7203-JP)
-  bloomberg_ticker: "IPX LN"             # optional, used in report headers
-  reporting_currency: "GBP"              # optional – leave blank to take from FactSet
+  name: ""                  # full legal / common name, e.g. "EPAM Systems, Inc."
+  ticker: ""                # FactSet ticker-region, e.g. EPAM-US, SAP-DE, 7203-JP, 005440-KR
+  bloomberg_ticker: ""      # optional, used in report headers, e.g. "EPAM US"
+  reporting_currency: ""    # optional – leave blank to take from FactSet
 
 analysis:
   as_of_date: ""                         # blank = today
@@ -19,8 +19,8 @@ analysis:
 # Optional overrides – leave empty and the analysis will pick peers itself
 # (FactSet RBICS / supply-chain competitors + web research).
 peers:
-  listed: []          # e.g. ["AEF-AU", "FSG-GB", "LIO-GB", "N91-GB", "POLR-GB"]
-  unlisted: []        # e.g. ["Generation Investment Management", "Osmosis"]
+  listed: []          # e.g. ["ACN-US", "GLOB-US", "DAVA-US", "INFY-IN"]
+  unlisted: []        # e.g. ["GlobalLogic (Hitachi)", "Thoughtworks (Apax)"]
 
 # Optional: specific angles you want emphasised this time
-focus_notes: ""       # e.g. "Possible take-private; check SJP mandate loss impact"
+focus_notes: ""       # e.g. "Activist letter received; assess take-private optionality"

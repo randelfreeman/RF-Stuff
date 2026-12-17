@@ -1,17 +1,17 @@
-# Company Due-Diligence Project
+# RF-Stuff — research repository + company due-diligence framework
 
 A reusable workflow for institutional-grade equity due diligence. **You only change the ticker.**
 
 ## Run it
 In Claude Code, with this repository open:
 
-| Command | Output (in `reports/<TICKER>/`) |
+| Command | Output (in a new dated folder, e.g. `2026-12-17_EPAM_Systems_EPAM/`) |
 |---|---|
 | `/dd AAPL-US` | Full 24-section DD report → `<TICKER>_DD_Report.docx` (+ `.md`, charts, raw data), then the IC memo deck |
 | `/ic-memo AAPL-US` | ~22-slide 16:9 IC memo → `<TICKER>_IC_Memo.pptx` + `.pdf` |
 | `/dd` (no argument) | Uses `company.yaml` (optional peers and focus notes can be set there) |
 
-Ticker format: FactSet ticker-region (`IPX-GB`, `SAP-DE`, `7203-JP`) or just the company name.
+Ticker format: FactSet ticker-region (`EPAM-US`, `SAP-DE`, `7203-JP`) or just the company name.
 
 ## IC memo structure (house format)
 The deck is a question-led IC memo with action titles: cover → executive summary → business overview → the setup →
@@ -33,8 +33,8 @@ tools/build_docx.py                  # Markdown -> printable DOCX
 tools/build_ic_deck.py               # JSON spec -> IC deck PPTX (+ PDF via LibreOffice)
 tools/peer_regression.py             # TEV/Sales (x) vs EBIT margin (y) OLS regression + chart
 tools/chart_style.py                 # matplotlib palettes (deck navy / report green)
-examples/                            # Impax peer-comparison layout; examples/private/ is git-ignored
-reports/<TICKER>/                    # outputs, git-ignored
+examples/private/                    # local-only reference decks (git-ignored)
+YYYY-MM-DD_<Company>_<Ticker>/       # one output folder per run (repo convention)
 ```
 
 ## Setup (once per machine)
@@ -44,7 +44,7 @@ pip install -r tools/requirements.txt
 You also need LibreOffice for PDF export, the Archivo font (Google Fonts) for exact styling, and the FactSet AI-Ready Data
 MCP connected in Claude.
 
-> This repository is public. `reports/` and `examples/private/` are git-ignored, so FactSet data and internal decks never get pushed.
+> This repository is public. `examples/private/` is git-ignored; research folders are committed only when you ask.
 
 ## Editing the questions
 Edit `prompts/due_diligence.md` or `prompts/ic_memo.md`. The slash commands read them fresh on every run.

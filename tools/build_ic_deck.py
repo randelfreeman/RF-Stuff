@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the Investment Committee memo deck (16:9 PPTX, house style of examples/EPAM_IC_Memo.pptx)
+"""Build the Investment Committee memo deck (16:9 PPTX, house style of the EPAM IC memo deck)
 from a JSON spec. Optionally converts to PDF with LibreOffice.
 
 Usage:
-    python tools/build_ic_deck.py reports/EPAM-US/ic_deck.json [-o out.pptx] [--pdf]
+    python tools/build_ic_deck.py 2026-12-17_EPAM_Systems_EPAM/ic_deck.json [-o out.pptx] [--pdf]
 
 Spec format: see templates/ic_deck_spec_template.json and prompts/ic_memo.md.
 Inline markup inside any text: **bold**, [red]..[/red], [blue]..[/blue], [green]..[/green], [grey]..[/grey].

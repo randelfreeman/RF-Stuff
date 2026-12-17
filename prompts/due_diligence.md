@@ -175,5 +175,4 @@ Use concise, professional language suitable for a buy-side / sell-side research 
 
 ## Summary IC Report
 In addition, produce a summary IC memo as a 16:9 deck that answers five IC questions (undervalued? value trap? special situation?
-takeover target? key debate?). For the structure, slide mapping and build steps, see `prompts/ic_memo.md`. For peer tables
-inside the DD report, use the listed / unlisted layout of `examples/Impax_Peer_Comparison.pdf`.
+takeover target? key debate?). For the structure, slide mapping and build steps, see `prompts/ic_memo.md`.

@@ -3,13 +3,13 @@
 
 Input CSV (one row per company, the subject included):
     name,ticker,tev_sales,ebit_margin,is_subject
-    Impax Asset Mgmt,IPX-GB,1.2,18.5,1
-    Liontrust,LIO-GB,0.9,22.0,0
+    EPAM Systems,EPAM-US,0.9,15.2,1
+    Globant,GLOB-US,1.6,14.8,0
 ebit_margin may be in % (18.5) or decimal (0.185) - detected automatically.
 
 Usage:
-    python tools/peer_regression.py reports/IPX-GB/data/peers_regression.csv \
-        --title "IPX LN vs listed peers (NTM)" -o reports/IPX-GB/peer_regression.png [--style report]
+    python tools/peer_regression.py 2026-12-17_EPAM_Systems_EPAM/data/peers_regression.csv \
+        --title "EPAM vs listed peers (NTM)" -o 2026-12-17_EPAM_Systems_EPAM/peer_regression.png [--style report]
 
 Prints OLS stats (slope, intercept, R², n, p-value of slope), the subject's residual and
 the TEV/Sales implied for its EBIT margin by the peer line (x on y inversion), and writes

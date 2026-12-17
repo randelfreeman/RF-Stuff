@@ -6,11 +6,11 @@ The IC memo is a **~22-slide 16:9 deck** built by `tools/build_ic_deck.py` from 
 the house reference deck (EPAM IC memo: navy cover, white content slides, blue accents, Archivo font). If you have the
 reference locally, it is at `examples/private/EPAM_IC_Memo.pptx`. That folder is git-ignored because the repo is public.
 
-**How to build:** copy `templates/ic_deck_spec_template.json` → `reports/{{TICKER}}/ic_deck.json`, replace every `TBD`,
-put charts in `reports/{{TICKER}}/charts/`, then:
+**How to build:** copy `templates/ic_deck_spec_template.json` → `{{FOLDER}}/ic_deck.json`, replace every `TBD`,
+put charts in `{{FOLDER}}/charts/`, then:
 
 ```bash
-python tools/build_ic_deck.py reports/{{TICKER}}/ic_deck.json --pdf
+python tools/build_ic_deck.py {{FOLDER}}/ic_deck.json --pdf
 ```
 
 The build aborts if any value still starts with `TBD`. Use `--allow-tbd` only for drafts.
@@ -54,8 +54,8 @@ The deck answers **five IC questions**. Every slide title is an **action title**
 
 ## Charts
 - Create charts with matplotlib using `tools/chart_style.py` (`apply("deck")`), so colours match the deck. Save them at
-  `dpi=200` into `reports/{{TICKER}}/charts/`.
-- Peer regression: `python tools/peer_regression.py reports/{{TICKER}}/data/peers_regression.csv -o reports/{{TICKER}}/peer_regression.png`
+  `dpi=200` into `{{FOLDER}}/charts/`.
+- Peer regression: `python tools/peer_regression.py {{FOLDER}}/data/peers_regression.csv -o {{FOLDER}}/peer_regression.png`
   (deck style is the default).
 - Charts referenced by the template: `geo_growth`, `price_history`, `price_vs_eps`, `margin_history`, `qoe`, `regression_2`,
   `debate_bull`, `debate_bear`, `buybacks`.
