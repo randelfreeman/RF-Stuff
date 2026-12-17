@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+#  THE ONLY FILE YOU NEED TO EDIT BETWEEN COMPANIES
+#  (or skip editing entirely and run:  /dd <TICKER>   then   /ic-memo <TICKER>)
+# ---------------------------------------------------------------------------
+
+company:
+  name: "Impax Asset Management plc"     # full legal / common name
+  ticker: "IPX-GB"                       # FactSet-style ticker-region (e.g. AAPL-US, IPX-GB, SAP-DE, 7203-JP)
+  bloomberg_ticker: "IPX LN"             # optional, used in report headers
+  reporting_currency: "GBP"              # optional – leave blank to take from FactSet
+
+analysis:
+  as_of_date: ""                         # blank = today
+  history_years: 5                       # segment / KPI / valuation history window
+  ma_lookback_years: 5                   # comparable-transaction window
+  own_acquisitions_years: 10             # company's own acquisition history
+  forecast_years: 3                      # forward EPS projection horizon
+
+# Optional overrides – leave empty and the analysis will pick peers itself
+# (FactSet RBICS / supply-chain competitors + web research).
+peers:
+  listed: []          # e.g. ["AEF-AU", "FSG-GB", "LIO-GB", "N91-GB", "POLR-GB"]
+  unlisted: []        # e.g. ["Generation Investment Management", "Osmosis"]
+
+# Optional: specific angles you want emphasised this time
+focus_notes: ""       # e.g. "Possible take-private; check SJP mandate loss impact"

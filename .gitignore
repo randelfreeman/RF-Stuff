@@ -1,0 +1,8 @@
+# Generated reports contain licensed FactSet data and internal views - keep them out of git
+reports/*
+!reports/.gitkeep
+# Private style references (e.g. internal IC decks) - keep local
+examples/private/
+__pycache__/
+*.pyc
+~$*
