@@ -109,12 +109,12 @@
 |---|---|---|
 | 005930 Samsung Elec | ₩176,100 (−2.8%) | Q4 guidance expected Jan 7–8 (estimate) |
 | 000660 SK hynix | ₩1,124,000 (−2.9%) | ASML order; permits cover Wuxi and Dalian |
-| 034730 SK Inc | ₩520,000 (−1.1%) | No company news |
+| 034730 SK Inc | ₩520,000 (−1.1%) | Filed a [correction to its SK ecoplant share swap](https://newerakorea.com/news/2026/12/034730-20261231000462) today; terms look unchanged |
 | 028260 Samsung C&T | ₩299,000 (−3.5%) | No cause found |
 | 051910 LG Chem | ₩288,000 (+3.0%) | See below |
 | 373220 LGES | ₩367,000 (+3.5%) | No company news |
 
-- **LG Chem could lose state support.** Its two restructuring groups filed [progress reports, not final plans](https://www.fnnews.com/news/202612301810440302). The ministry's stated rule [shuts late filers out of a ₩700bn package](https://www.sentv.co.kr/article/view/sentv202612290086). Whether Seoul will enforce it is unclear.
+- **LG Chem could lose state support.** Its two restructuring groups filed [progress reports, not final plans](https://www.fnnews.com/news/202612301810440302). The ministry's stated rule [shuts late filers out of a ₩700bn package](https://www.sentv.co.kr/article/view/sentv202612290086). But on Wednesday the vice minister [set no new deadline and did not mention sanctions](https://view.asiae.co.kr/article/2026123015331681919), so the risk looks softer than the rule implies.
 
 **CDI FP — MATTERS (vote passed).** €422.80 (+0.1%) [SPG].
 - Shareholders [approved every resolution](https://www.globenewswire.com/news-release/2026/12/30/3428570/0/en/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limit.html). The merger, the change to a partnership limited by shares and the new name take effect today.
@@ -307,7 +307,7 @@
 | **Thu Dec 31** | **Samsung and hynix permits expire**; jobless claims 08:30; **Korea December exports 19:00**; TTE ex-dividend; Dior becomes Agache; year-end dates for Everllence, Kurmuk, Coty, Velta and three Interparfums licences |
 | **Fri Jan 1** | **Copper tariff starts**; **chip bill becomes law**; VW strikes become legal; [furniture tariffs due to rise](https://www.livingstonintl.com/section-232-duties-delayed-on-upholstered-furniture-kitchen-cabinets-and-vanities-2/); markets closed |
 | Sat Jan 2 | Tesla Q4 deliveries (expected) |
-| **Mon Jan 4** | **Seoul**, Tokyo and Frankfurt reopen; IBKR December metrics (inferred); Cadiz preferred record date |
+| **Mon Jan 4** | **Seoul**, Tokyo and Frankfurt reopen; SK Inc board vote on the ecoplant swap (per our EM brief); IBKR December metrics (inferred); Cadiz preferred record date |
 | Tue Jan 5 | ISM manufacturing; JOLTS; TTE dividend paid |
 | **Wed Jan 6** | **Genting ex-rights**; rail supplements; Costco December sales |
 | Thu Jan 7 | [ISM services](https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/); VW wage talks; TOPPAN/artience settlement; Samsung guidance Jan 7–8 (estimate) |
